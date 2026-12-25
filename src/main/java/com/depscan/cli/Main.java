@@ -46,13 +46,13 @@ import picocli.CommandLine.Parameters;
  * breached, 2 usage or tool error (bad flags, bad config, missing manifest),
  * 3 network error with no cached OSV response.
  */
-@Command(name = "depscan", version = "0.5.0",
+@Command(name = "depscan", version = "0.5.2",
         description = "Reachability-aware vulnerability scanner for Maven, npm and Python projects (OSV.dev).",
         mixinStandardHelpOptions = true,
         subcommands = {Main.ScanCommand.class, Main.ReportCommand.class})
 public class Main implements Callable<Integer> {
 
-    public static final String VERSION = "0.5.0";
+    public static final String VERSION = "0.5.2";
 
     @Override
     public Integer call() {

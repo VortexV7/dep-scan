@@ -4,7 +4,7 @@
   <groupId>com.depscan</groupId>
   <artifactId>dep-scan</artifactId>
   <name>DepScan</name>
-  <version>0.5.0</version>
+  <version>0.5.2</version>
   <description>Reachability-aware vulnerability scanner for Maven, npm and Python projects (OSV.dev + JavaParser + JGraphT).</description>
   <url>https://github.com/VortexV7/dep-scan</url>
   <build>
