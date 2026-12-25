@@ -28,7 +28,7 @@ jobs:
       - name: Download DepScan
         run: |
           curl -sL -o dep-scan.jar \
-            "https://github.com/VortexV7/dep-scan/releases/download/v0.5.0/dep-scan-0.5.0.jar"
+            "https://github.com/VortexV7/dep-scan/releases/download/v0.5.1/dep-scan-0.5.0.jar"
       - name: Scan (SARIF + text report)
         run: |
           java -jar dep-scan.jar scan . --format sarif --fail-on critical --out depscan.sarif || echo "scan-exit=$?"

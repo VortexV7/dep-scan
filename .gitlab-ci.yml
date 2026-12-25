@@ -7,7 +7,7 @@ depscan:
   stage: scan
   image: eclipse-temurin:17-jre
   before_script:
-    - curl -sL -o dep-scan.jar "https://github.com/VortexV7/dep-scan/releases/download/v0.5.0/dep-scan-0.5.0.jar"
+    - curl -sL -o dep-scan.jar "https://github.com/VortexV7/dep-scan/releases/download/v0.5.1/dep-scan-0.5.0.jar"
   script:
     - java -jar dep-scan.jar scan . --format sarif --fail-on critical --out depscan.sarif
     - java -jar dep-scan.jar report . --format pdf --out depscan-report.pdf

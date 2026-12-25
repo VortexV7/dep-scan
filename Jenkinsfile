@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Download DepScan') {
             steps {
-                sh 'curl -sL -o dep-scan.jar "https://github.com/VortexV7/dep-scan/releases/download/v0.5.0/dep-scan-0.5.0.jar"'
+                sh 'curl -sL -o dep-scan.jar "https://github.com/VortexV7/dep-scan/releases/download/v0.5.1/dep-scan-0.5.0.jar"'
             }
         }
         stage('Scan') {
