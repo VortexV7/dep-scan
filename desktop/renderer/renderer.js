@@ -40,7 +40,7 @@ document.addEventListener('keydown', () => { if (!bootDone) finishBoot(); }, { o
 $('boot').addEventListener('click', () => finishBoot());
 
 // ---------------- terminal (xterm.js, real commands via main) ----------------
-let term, fit, cwd = null, home = null, inputBuf = '', running = false, scanBuf = '';
+let term, fit, cwd = null, home = null, inputBuf = '', running = false, scanBuf = '', lastRunCmd = 'scan';
 const PROMPT = () => `depscan:${(cwd || '~').split(/[/\\]/).pop() || '/'}$ `;
 
 function print(text) { term.write(text.replace(/\n/g, '\r\n')); }
@@ -69,15 +69,26 @@ function initTerminal() {
   window.depscan.onShellDone(() => { running = false; printPrompt(); });
   window.depscan.onScanOutput(d => { scanBuf += d.text; print(colorize(d.text)); });
   window.depscan.onScanDone(d => {
-    running = false;
-    const res = parseFindings(scanBuf) || { total: 0, crit: 0 };
-    $('status').textContent = res.crit > 0
-      ? `SCAN DONE — ${res.crit} CRITICAL, ${res.total - res.crit} LOW (exit ${d.code})`
-      : res.total > 0
-        ? `SCAN DONE — ${res.total} LOW, no reachable findings (exit ${d.code})`
-        : `SCAN DONE — clean, no findings (exit ${d.code})`;
+  running = false;
+  if (lastRunCmd === 'report') {
+    const sep = (cwd || '').includes('\\') ? '\\' : '/';
+    const pdfPath = (cwd || '').replace(/[\\/]+$/, '') + sep + 'depscan-report.pdf';
+    const written = scanBuf.includes('Report written to');
+    $('status').textContent = written
+      ? 'REPORT DONE — ' + pdfPath
+      : 'REPORT FAILED (exit ' + d.code + ') — see terminal output';
+    if (written) window.depscan.openPath(pdfPath);
     printPrompt();
-  });
+    return;
+  }
+  const res = parseFindings(scanBuf) || { total: 0, crit: 0 };
+  $('status').textContent = res.crit > 0
+    ? `SCAN DONE — ${res.crit} CRITICAL, ${res.total - res.crit} LOW (exit ${d.code})`
+    : res.total > 0
+      ? `SCAN DONE — ${res.total} LOW, no reachable findings (exit ${d.code})`
+      : `SCAN DONE — clean, no findings (exit ${d.code})`;
+  printPrompt();
+});
 }
 
 function colorize(text) {
@@ -140,6 +151,7 @@ async function runCommand(line) {
       // flags = everything except the target token, in original order
       const flags = rest.filter(a => a !== target);
       scanBuf = '';
+      lastRunCmd = cmd.toLowerCase();
       running = true;
       $('status').textContent = 'SCANNING ' + target + ' …';
       $('findings').innerHTML = '<div class="dim small">Scanning…</div>';

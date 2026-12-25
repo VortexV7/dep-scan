@@ -199,7 +199,7 @@ ipcMain.on('run-shell', (event, { cmd, cwd }) => {
 // ---- run DepScan itself (java -jar dep-scan.jar ...) ----
 ipcMain.on('run-depscan', (event, { args }) => {
   const java = resolveJava();
-  const child = spawn(java, ['-jar', jarPath(), ...args], { env: process.env });
+  const child = spawn(java, ['-jar', jarPath(), ...args], { cwd: currentCwd, env: process.env });
   let buf = '';
   child.stdout.on('data', d => { buf += d.toString(); event.sender.send('scan-output', { text: d.toString(), err: false }); });
   child.stderr.on('data', d => { buf += d.toString(); event.sender.send('scan-output', { text: d.toString(), err: true }); });
